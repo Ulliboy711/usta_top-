@@ -1,0 +1,159 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * UstaTop design system — Upwork-inspired professional marketplace.
+ * White surfaces, deep blue primary, trustworthy green accent, generous spacing.
+ * All semantic tokens in oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px 0 oklch(0.2 0.05 250 / 0.04), 0 1px 3px 0 oklch(0.2 0.05 250 / 0.06);
+  --shadow-elevated: 0 4px 12px -2px oklch(0.2 0.05 250 / 0.08), 0 2px 6px -2px oklch(0.2 0.05 250 / 0.06);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Neutrals */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.02 250);
+  --surface: oklch(0.985 0.005 250);
+  --surface-muted: oklch(0.97 0.008 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 250);
+
+  --muted: oklch(0.96 0.008 250);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --border: oklch(0.92 0.01 250);
+  --input: oklch(0.93 0.01 250);
+
+  /* Brand: deep professional blue */
+  --primary: oklch(0.48 0.18 254);
+  --primary-foreground: oklch(0.99 0.005 250);
+  --primary-soft: oklch(0.95 0.04 254);
+
+  --secondary: oklch(0.96 0.008 250);
+  --secondary-foreground: oklch(0.22 0.03 250);
+
+  /* Trust green accent (for ratings, verified, success) */
+  --accent: oklch(0.62 0.16 152);
+  --accent-foreground: oklch(0.99 0.005 250);
+  --accent-soft: oklch(0.94 0.05 152);
+
+  --success: oklch(0.62 0.16 152);
+  --success-foreground: oklch(0.99 0.005 250);
+  --warning: oklch(0.78 0.15 75);
+  --warning-foreground: oklch(0.22 0.03 250);
+  --destructive: oklch(0.6 0.22 28);
+  --destructive-foreground: oklch(0.99 0.005 250);
+
+  --ring: oklch(0.55 0.16 254);
+}
+
+.dark {
+  --background: oklch(0.16 0.02 250);
+  --foreground: oklch(0.97 0.005 250);
+  --surface: oklch(0.19 0.025 250);
+  --surface-muted: oklch(0.22 0.025 250);
+  --card: oklch(0.2 0.025 250);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.2 0.025 250);
+  --popover-foreground: oklch(0.97 0.005 250);
+
+  --muted: oklch(0.26 0.025 250);
+  --muted-foreground: oklch(0.68 0.02 250);
+  --border: oklch(0.3 0.02 250);
+  --input: oklch(0.3 0.02 250);
+
+  --primary: oklch(0.68 0.17 254);
+  --primary-foreground: oklch(0.15 0.02 250);
+  --primary-soft: oklch(0.28 0.08 254);
+
+  --secondary: oklch(0.26 0.025 250);
+  --secondary-foreground: oklch(0.97 0.005 250);
+
+  --accent: oklch(0.7 0.16 152);
+  --accent-foreground: oklch(0.15 0.02 250);
+  --accent-soft: oklch(0.28 0.08 152);
+
+  --success: oklch(0.7 0.16 152);
+  --success-foreground: oklch(0.15 0.02 250);
+  --warning: oklch(0.82 0.15 75);
+  --warning-foreground: oklch(0.15 0.02 250);
+  --destructive: oklch(0.68 0.22 28);
+  --destructive-foreground: oklch(0.99 0.005 250);
+
+  --ring: oklch(0.68 0.17 254);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+  }
+}
+
+@layer utilities {
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    max-width: 80rem;
+  }
+  @media (min-width: 768px) {
+    .container-page { padding-inline: 2rem; }
+  }
+}
